@@ -1224,12 +1224,15 @@
       requestAnimationFrame(drawSnow);
     }
     drawSnow();
+const badge = document.querySelector(".badge");
+    badge.style.cursor = "pointer";
+    badge.style.touchAction = "manipulation";
     let tapCount = 0;
     let tapTimer = null;
-    document.querySelector(".badge").addEventListener("click", () => {
+    badge.addEventListener("pointerup", () => {
       tapCount++;
       clearTimeout(tapTimer);
-      tapTimer = setTimeout(() => (tapCount = 0), 1500);
+      tapTimer = setTimeout(() => (tapCount = 0), 2000);
       if (tapCount >= 5) {
         tapCount = 0;
         openSecretModal();
